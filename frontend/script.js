@@ -13,11 +13,15 @@ function fetchUsers() {
             list.appendChild(li);
         });
     })
-}
+        }
 
 function addUser() {
-    let name = document.getElementById("name").value;
-    let email = document.getElementById("email").value;
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    if (!name || !email) {
+        alert(Tous)
+    }
 
     fetch(API, {
         method: "POST",
